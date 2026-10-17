@@ -1,0 +1,7 @@
+{
+  "name": "smartWare",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}
