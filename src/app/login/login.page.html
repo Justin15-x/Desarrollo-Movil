@@ -6,18 +6,18 @@
   </div>
   <ion-list class="ion-margin-top">
     <ion-item fill="outline" class="ion-margin-bottom">
-      <ion-label position="floating">Número de Empleado</ion-label>
+      <ion-label position="floating">Correo Electronico:</ion-label>
       <br>
-      <ion-input type="text" placeholder="Ej. EMP-1024"></ion-input>
+      <ion-input type="email" [(ngModel)]="correo"></ion-input>
     </ion-item>
     <ion-item fill="outline">
       <ion-label position="floating">Contraseña / PIN</ion-label>
       <br>
-      <ion-input type="password"></ion-input>
+      <ion-input type="password" [(ngModel)]="contrasena"></ion-input>
     </ion-item>
   </ion-list>
-  <ion-button expand="block" size="large" class="ion-margin-top">
-    Iniciar Sesión
+  <ion-button expand="block" size="large" class="ion-margin-top" (click)="iniciarSesion()" [disabled]="cargando">
+    {{ cargando ? 'Verificando credenciales...' : 'Iniciar Sesión' }}
   </ion-button>
   <div class="ion-text-center ion-margin-top">
     <ion-button fill="clear" routerLink="/registro">

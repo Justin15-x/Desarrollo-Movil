@@ -1,4 +1,3 @@
-import { Service } from '@angular/core';
 import { Injectable } from '@angular/core';
 import { createClient, SupabaseClient } from '@supabase/supabase-js';
 import { environment } from '../../environments/environment';
@@ -13,15 +12,25 @@ export class SupabaseService {
     this.supabase = createClient(environment.supabaseUrl, environment.supabaseKey);
   }
 
-  // Método para iniciar sesión de forma segura
+  // Método de Login (ya lo tenías)
   async login(email: string, contrasena: string) {
     return await this.supabase.auth.signInWithPassword({
       email: email,
       password: contrasena
     });
   }
-}
 
-@Service()
-export class Supabase {
+  // NUEVO: Método de Registro
+  async registro(correo: string, contrasena: string, numeroEmpleado: string, nombreCompleto: string) {
+    return await this.supabase.auth.signUp({
+      email: correo,
+      password: contrasena,
+      options: {
+        data: {
+          numero_empleado: numeroEmpleado,
+          nombre_completo: nombreCompleto
+        }
+      }
+    });
+  }
 }
