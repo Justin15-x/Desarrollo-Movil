@@ -1,0 +1,46 @@
+<ion-header>
+  <ion-toolbar color="warning">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Reporte de Incidencia</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  
+  <!-- Paso 1: SKU -->
+  <ion-item fill="outline" class="ion-margin-bottom">
+    <ion-label position="floating">SKU del Producto Dañado</ion-label>
+    <ion-input type="text" [(ngModel)]="skuInput"></ion-input>
+  </ion-item>
+
+  <!-- Paso 2: Cámara (Capacitor) -->
+  <ion-card class="ion-text-center" class="ion-margin-bottom">
+    <img *ngIf="fotoPreview" [src]="fotoPreview" alt="Evidencia" style="max-height: 200px;"/>
+    <ion-card-content>
+      <ion-button expand="block" (click)="tomarFotografia()">
+        <ion-icon slot="start" name="camera"></ion-icon>
+        Tomar Evidencia Visual
+      </ion-button>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Paso 3: Speech to Text (Web Speech API) -->
+  <ion-item fill="outline" class="ion-margin-bottom">
+    <ion-label position="floating">Descripción de los Daños</ion-label>
+    <ion-textarea rows="3" [(ngModel)]="descripcionVoz"></ion-textarea>
+  </ion-item>
+
+  <ion-button expand="block" color="danger" fill="outline" class="ion-margin-bottom" (click)="iniciarDictado()">
+    <ion-icon slot="start" name="mic"></ion-icon>
+    {{ grabando ? 'Escuchando...' : 'Dictar Reporte (Voz)' }}
+  </ion-button>
+
+  <!-- Enviar a Supabase -->
+  <ion-button expand="block" size="large" color="success" (click)="enviarReporte()" [disabled]="cargando">
+    <ion-icon slot="start" name="cloud-upload"></ion-icon>
+    {{ cargando ? 'Sincronizando...' : 'Subir Reporte a Nube' }}
+  </ion-button>
+
+</ion-content>

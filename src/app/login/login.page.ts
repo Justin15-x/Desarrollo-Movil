@@ -37,7 +37,7 @@ export class LoginPage {
     } else {
       alert('Verificación exitosa. Bienvenido a SmartWarehouse.');
       // Redirigir a la pantalla principal del almacén tras el éxito
-      // this.router.navigate(['/home']); 
+      this.router.navigate(['/home']); 
     }
   }
 }

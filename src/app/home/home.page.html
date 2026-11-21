@@ -1,20 +1,40 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>
-      Blank
-    </ion-title>
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>SmartWarehouse</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="salir()">
+        <ion-icon name="log-out-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
-
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
+<ion-content class="ion-padding" color="light">
+  <div class="ion-text-center ion-margin-bottom">
+    <h2>Panel del Operador</h2>
+    <p>Selecciona una tarea para comenzar</p>
   </div>
+
+  <!-- Módulo 1: Validación de Andenes (GPS/Mapas) -->
+  <ion-card routerLink="/andenes" button="true">
+    <ion-card-header>
+      <ion-icon name="map" color="tertiary" style="font-size: 40px;"></ion-icon>
+      <ion-card-title>Andenes y Rutas</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      Validación de posición GPS y telemetría en tiempo real.
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Módulo 2: Reporte de Incidencias (Cámara/Voz) -->
+  <ion-card routerLink="/incidencias" button="true">
+    <ion-card-header>
+      <ion-icon name="warning" color="warning" style="font-size: 40px;"></ion-icon>
+      <ion-card-title>Reportar Incidencia</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      Captura fotográfica de mermas y dictado por voz (manos libres).
+    </ion-card-content>
+  </ion-card>
+
 </ion-content>
